@@ -1,46 +1,43 @@
-.panel-body.text-center(
-  ng-if="!bandwidth.chart.isActive && !bandwidth.chart.firstLoad"
-)
-  h3(
-    translate="bandwidth.not-enabled.TITLE"
-    translate-value-name="{{ bandwidth.target.name }}"
-  )
-  p(
-    translate="bandwidth.not-enabled.TEXT"
-    translate-value-type="{{ bandwidth.type }}"
-  )
-
-div(
-  ng-if="bandwidth.chart.isActive || bandwidth.chart.firstLoad"
+.bandwidth-graph-holder(
   ng-class="{ transparent: bandwidth.chart.loading }"
 )
-  div.panel-body.text-center(
-    ng-if="!bandwidth.chart.hasData && !bandwidth.chart.firstLoad"
-  )
-    h3(translate="bandwidth.no-data.TITLE")
-    p(
-      translate="bandwidth.no-data.TEXT"
-      translate-value-name="{{ bandwidth.target.name }}"
+  .bandwidth-graph-box
+    .bandwidth-graph-message.text-center(
+      ng-if="!bandwidth.chart.isActive && !bandwidth.chart.firstLoad"
     )
+      h3(
+        translate="bandwidth.not-enabled.TITLE"
+        translate-value-name="{{ bandwidth.target.name }}"
+      )
+      p(
+        translate="bandwidth.not-enabled.TEXT"
+        translate-value-type="{{ bandwidth.type }}"
+      )
 
-  div.panel-body.text-center(
-    ng-if="bandwidth.chart.hasData && !bandwidth.chart.hasFilteredData"
-  )
-    h3(translate="bandwidth.no-data-period.TITLE")
-    p(
-      translate="bandwidth.no-data-period.TEXT"
-      translate-value-period="{{ bandwidth.filter.range }}"
+    .bandwidth-graph-message.text-center(
+      ng-if="bandwidth.chart.isActive && !bandwidth.chart.hasData && !bandwidth.chart.firstLoad"
     )
-    a.btn.btn-primary(
-      ng-click="bandwidth.filter.jumpToLatest()"
-      translate="bandwidth.no-data-period.LATEST"
-    )
+      h3(translate="bandwidth.no-data.TITLE")
+      p(
+        translate="bandwidth.no-data.TEXT"
+        translate-value-name="{{ bandwidth.target.name }}"
+      )
 
-  div.bandwidth-plot-holder(
-    ng-if="(bandwidth.chart.isActive && bandwidth.chart.hasFilteredData) || bandwidth.chart.firstLoad"
-  )
+    .bandwidth-graph-message.text-center(
+      ng-if="bandwidth.chart.isActive && bandwidth.chart.hasData && !bandwidth.chart.hasFilteredData"
+    )
+      h3(translate="bandwidth.no-data-period.TITLE")
+      p(
+        translate="bandwidth.no-data-period.TEXT"
+        translate-value-period="{{ bandwidth.filter.range }}"
+      )
+      a.btn.btn-primary(
+        ng-click="bandwidth.filter.jumpToLatest()"
+        translate="bandwidth.no-data-period.LATEST"
+      )
+
     canvas.chart.chart-line.bandwidth-plot(
-      ng-if="!bandwidth.chart.firstLoad"
+      ng-if="bandwidth.chart.isActive && bandwidth.chart.hasFilteredData && !bandwidth.chart.firstLoad"
       chart-data="bandwidth.chart.data"
       chart-labels="bandwidth.chart.labels"
       chart-series="bandwidth.chart.series"
@@ -49,5 +46,6 @@ div(
       width="{{bandwidth.chart.width}}"
       height="{{bandwidth.chart.height}}"
     )
-    div(ng-if="bandwidth.chart.firstLoad" style="height: 230px")
+
+  .bandwidth-graph-timezone
     span.text-center.center-block(ng-show="bandwidth.userTimeZone") All times are shown in {{bandwidth.userTimeZone}} time zone
