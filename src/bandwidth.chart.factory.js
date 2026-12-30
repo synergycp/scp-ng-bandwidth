@@ -29,6 +29,8 @@
     chart.labels = [];
     chart.series = ['In', 'Out', '95%'];
     chart.options = {
+      // The graph fills its box; the box sets the height (see .bandwidth-graph-box).
+      maintainAspectRatio: false,
       elements: {
         point: {
           hitRadius: 4,
